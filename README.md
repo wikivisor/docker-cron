@@ -21,7 +21,7 @@ To start using this Docker image, you can create a `docker-compose.yml` configur
 ```yaml
 services:
   cron:
-    image: ghcr.io/wikiteq/cron
+    image: wikivisor/cron:<tag>
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./logs/cron:/var/log/cron
@@ -92,16 +92,17 @@ The image comes with several scripts to manage cron jobs:
 
 ## Building and Running the Image
 
-Pre-built Docker images are available for direct use. In the example, we use the latest version of the image: `ghcr.io/wikiteq/cron`. You can find all available images at: [WikiTeq Docker Cron Packages](https://github.com/WikiTeq/docker-cron/pkgs/container/cron).
+Pre-built Docker images are published on Docker Hub as `wikivisor/cron`, tagged `<YYYYMMDD>-<sha7>` of the commit they were built from; there is no `latest` tag, so pin a tag.
 
-To build the Docker image, use the following command:
+To build and push the Docker image of the checked-out commit (the build context is that commit's tree, not the working directory), use:
 
 ```bash
-docker build -t wikiteq/cron .
+TAG=$(date -u +%Y%m%d)-$(git rev-parse HEAD | cut -c1-7)
+git archive HEAD | docker buildx build --platform linux/amd64 --pull --tag wikivisor/cron:$TAG --push -
 ```
-To run the Docker container, use:
+To run the Docker container (with `TAG` set to a published tag), use:
 ```bash
-docker run -d --name cron wikiteq/cron
+docker run -d --name cron wikivisor/cron:$TAG
 ```
 
 Make sure to properly configure environment variables and volume mounts to suit your needs.

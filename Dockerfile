@@ -1,7 +1,7 @@
 FROM alpine:3.25
 
 LABEL maintainers="pavel@wikiteq.com"
-LABEL org.opencontainers.image.source=https://github.com/WikiTeq/docker-cron
+LABEL org.opencontainers.image.source=https://github.com/wikivisor/docker-cron
 
 # Install required tools
 RUN apk add --no-cache jq curl docker-cli tzdata bash

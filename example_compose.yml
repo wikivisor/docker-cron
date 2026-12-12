@@ -1,6 +1,6 @@
 services:
   cron:
-    image: ghcr.io/wikiteq/cron
+    image: wikivisor/cron:<tag>
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./logs/cron:/var/log/cron
