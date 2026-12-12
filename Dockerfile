@@ -1,4 +1,4 @@
-FROM alpine:3.20.3
+FROM alpine:3.25
 
 LABEL maintainers="pavel@wikiteq.com"
 LABEL org.opencontainers.image.source=https://github.com/WikiTeq/docker-cron
@@ -7,9 +7,9 @@ LABEL org.opencontainers.image.source=https://github.com/WikiTeq/docker-cron
 RUN apk add --no-cache jq curl docker-cli tzdata bash
 
 # Latest releases available at https://github.com/aptible/supercronic/releases
-ENV SUPERCRONIC_URL=https://github.com/aptible/supercronic/releases/download/v0.2.32/supercronic-linux-amd64 \
+ENV SUPERCRONIC_URL=https://github.com/aptible/supercronic/releases/download/v0.2.52/supercronic-linux-amd64 \
     SUPERCRONIC=supercronic-linux-amd64 \
-    SUPERCRONIC_SHA1SUM=7da26ce6ab48d75e97f7204554afe7c80779d4e0
+    SUPERCRONIC_SHA1SUM=ceb24d8f00dd413eae87e7ff0b3b10d065acbf98
 
 RUN curl -fsSLO "$SUPERCRONIC_URL" \
  && echo "${SUPERCRONIC_SHA1SUM}  ${SUPERCRONIC}" | sha1sum -c - \
