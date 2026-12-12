@@ -98,8 +98,9 @@ To build and push the Docker image of the checked-out commit (the build context 
 
 ```bash
 TAG=$(date -u +%Y%m%d)-$(git rev-parse HEAD | cut -c1-7)
-git archive HEAD | docker buildx build --platform linux/amd64 --pull --tag wikivisor/cron:$TAG --push -
+git archive HEAD | docker buildx build --platform linux/amd64 --pull --no-cache --tag wikivisor/cron:$TAG --push -
 ```
+`--no-cache` makes each build run `apk add` afresh, so a new tag carries Alpine's fixes up to its build date.
 To run the Docker container (with `TAG` set to a published tag), use:
 ```bash
 docker run -d --name cron wikivisor/cron:$TAG
